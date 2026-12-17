@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ÂNCORA — Foco, Hábitos e Tarefas</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ÂNCORA" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="module" src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-title">
+      <span class="app-name">ÂNCORA</span>
+      <span class="header-sub">Hoje</span>
+    </div>
+    <button class="icon-btn" id="btn-menu" aria-label="Menu">&#9776;</button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Abas">
+    <button class="tab active" data-tab="tasks" role="tab" aria-selected="true">Tarefas</button>
+    <button class="tab" data-tab="habits" role="tab" aria-selected="false">Hábitos</button>
+    <button class="tab" data-tab="focus" role="tab" aria-selected="false">Foco</button>
+  </nav>
+
+  <main class="app-body">
+
+    <!-- TAREFAS -->
+    <section id="view-tasks" class="view active">
+      <div class="card">
+        <div class="card-header">
+          <h2>Minhas tarefas</h2>
+          <div class="chip-group" role="group" aria-label="Filtro">
+            <button class="chip active" data-filter="all">Todas</button>
+            <button class="chip" data-filter="pending">Pendentes</button>
+            <button class="chip" data-filter="done">Concluídas</button>
+          </div>
+        </div>
+
+        <form id="form-task" class="add-form" novalidate>
+          <input type="text" id="input-task" placeholder="Nova tarefa…" autocomplete="off" required />
+          <button type="submit" class="btn-add">+</button>
+        </form>
+
+        <ul id="list-tasks" class="task-list" role="list"></ul>
+
+        <div class="stats" id="stats-tasks" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- HÁBITOS -->
+    <section id="view-habits" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2>Meus hábitos</h2>
+          <div class="chip-group" role="group" aria-label="Filtro">
+            <button class="chip active" data-filter="all">Todos</button>
+          </div>
+        </div>
+
+        <form id="form-habit" class="add-form" novalidate>
+          <input type="text" id="input-habit" placeholder="Novo hábito…" autocomplete="off" required />
+          <button type="submit" class="btn-add">+</button>
+        </form>
+
+        <ul id="list-habits" class="habit-list" role="list"></ul>
+
+        <div class="hint" id="hint-habits">Toque num dia para marcar/desmarcar o hábito.</div>
+      </div>
+    </section>
+
+    <!-- FOCO -->
+    <section id="view-focus" class="view">
+      <div class="card focus-card">
+        <div class="clock-wrapper">
+          <div id="clock" class="clock">25:00</div>
+          <div class="phase-label" id="phase-label">FOCO</div>
+          <div class="progress-ring">
+            <svg class="ring" viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="42" />
+              <circle class="ring-progress" cx="50" cy="50" r="42" id="ring-progress" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="btn-toggle" class="btn btn-primary">Iniciar</button>
+          <button id="btn-reset" class="btn btn-outline">Resetar</button>
+        </div>
+
+        <div class="sessions" id="focus-sessions" aria-live="polite">
+          Sessões hoje: <span id="sessions-count">0</span>
+        </div>
+
+        <div class="config-hint">
+          Configure em: Foco 25 min · Pausa 5 min · Pausa longa 15 min a cada 4 ciclos
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <span id="footer-offline" class="badge offline">Offline</span>
+    <span class="version">v0.1.0</span>
+  </footer>
+
+  <!-- Tela de confirmação simples (sem dependências externas) -->
+  <dialog id="dlg-confirm">
+    <form method="dialog">
+      <p id="dlg-msg">Tem certeza?</p>
+      <div class="dlg-actions">
+        <button class="btn btn-outline" type="button" id="dlg-cancel">Cancelar</button>
+        <button class="btn btn-danger" id="dlg-ok">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="tpl-task">
+    <li class="task-item" data-id="">
+      <label class="task-row">
+        <input type="checkbox" class="task-check" />
+        <span class="task-title"></span>
+        <span class="task-meta"></span>
+      </label>
+      <button class="btn-delete" aria-label="Excluir tarefa">🗑️</button>
+    </li>
+  </template>
+
+  <template id="tpl-habit">
+    <li class="habit-item" data-id="">
+      <div class="habit-header">
+        <span class="habit-name"></span>
+        <span class="habit-streak"></span>
+      </div>
+      <div class="habit-days" role="grid" aria-label="Dias da semana"></div>
+      <button class="btn-delete" aria-label="Excluir hábito">🗑️</button>
+    </li>
+  </template>
+</body>
+</html>
